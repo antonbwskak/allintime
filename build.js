@@ -108,7 +108,7 @@ const footer = `<footer class="foot">
   <div class="wrap fine"><span>© ${new Date().getFullYear()} All in Time · CVR: 46744535</span><a href="${R}handelsbetingelser/">Handelsbetingelser</a><span></span></div>
 </footer>`;
 const card = w => `<a class="card" href="${R}${esc(w.url)}">
-  <div class="ph"><img src="${R}${esc(rel(w.images[0]))}" alt="${esc(w.brand + ' ' + w.model)}" loading="lazy" decoding="async" style="object-position:${pos(w)};${w.image_fit === 'contain' ? 'object-fit:contain' : ''}"></div>
+  <div class="ph"><img src="${R}${esc(rel(w.images[0]))}" alt="${esc(w.brand + ' ' + w.model)}" loading="lazy" decoding="async" style="object-position:${pos(w)}"></div>
   <div class="cap"><span class="b">${esc(w.brand)}</span><span class="st ${w.status === 'available' ? 'avail' : w.status === 'reserved' ? 'res' : ''}">${esc(statusText(w))}</span></div>
   <h3>${esc(w.model)}</h3>${w.status !== 'sold' ? `<p class="pr">${esc(priceText(w))}</p>` : ''}${w.description ? `<p class="ds">${esc(w.description)}</p>` : ''}
 </a>`;
@@ -162,7 +162,7 @@ ${header}
     <div class="gal">
       <div class="gmain" id="gmain">
         ${w.images.length > 1 ? `<button class="gnav prev" aria-label="Forrige"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></button><button class="gnav next" aria-label="Næste"><svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg></button>` : ''}
-        <img id="gimg" src="${R}${esc(rel(img0))}" alt="${esc(name)}" style="object-position:${pos(w)};${w.image_fit === 'contain' ? 'object-fit:contain' : ''}" fetchpriority="high">
+        <img id="gimg" src="${R}${esc(rel(img0))}" alt="${esc(name)}" style="object-position:${pos(w)}" fetchpriority="high">
       </div>
       ${w.images.length > 1 ? `<div class="gthumbs" role="list">${w.images.map((p, k) => `<button type="button" role="listitem" data-src="${R}${esc(rel(p))}" aria-label="Foto ${k + 1} af ${w.images.length}"${k === 0 ? ' aria-current="true"' : ''}><img src="${R}${esc(rel(p))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
     </div>
