@@ -35,7 +35,7 @@
   }
 
   const card = w => `<a class="card rv" href="${esc(w.url)}">
-      <div class="ph"><img src="${esc(src((w.images || [])[0]))}" alt="${esc(w.brand + ' ' + w.model)}" loading="lazy" style="object-position:${pos(w)};${w.image_fit === 'contain' ? 'object-fit:contain' : ''}"></div>
+      <div class="ph"><img src="${esc(src((w.images || [])[0]))}" alt="${esc(w.brand + ' ' + w.model)}" loading="lazy" style="object-position:${pos(w)}"></div>
       <div class="cap"><span class="b">${esc(w.brand)}</span><span class="st ${w.status === 'available' ? 'avail' : w.status === 'reserved' ? 'res' : ''}">${esc(statusText(w))}</span></div>
       <h3>${esc(w.model)}</h3>${w.status !== 'sold' ? `<p class="pr">${esc(priceText(w))}</p>` : ''}${w.description ? `<p class="ds">${esc(w.description)}</p>` : ''}
     </a>`;
