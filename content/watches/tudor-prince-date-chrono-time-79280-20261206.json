@@ -1,0 +1,24 @@
+{
+  "brand": "Tudor",
+  "model": "Prince Date Chrono Time",
+  "reference": "79280",
+  "year": "2000",
+  "price_dkk": 35000,
+  "condition": "80 %",
+  "set": "Boks, yderboks, garantihæfte, garantipapir og ekstra led.",
+  "description": "Tudor Prince Date Chrono Time fra 2000 med sølvfarvet skive og tre sorte underskiver. Uret har en fast stållynette med takymeterskala og er monteret på en stållænke. Datoen vises ved klokken tre under datoluppen. En automatisk kronograf med det klassiske panda-udtryk.",
+  "order": 105,
+  "status": "available",
+  "featured": false,
+  "focus_x": 50,
+  "focus_y": 50,
+  "price_mode": "price",
+  "date_added": "2026-12-06T16:42:18.835Z",
+  "images": [
+    "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-1.jpeg",
+    "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-2.jpeg",
+    "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-3.jpeg",
+    "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-4.jpeg",
+    "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-5.jpeg"
+  ]
+}
