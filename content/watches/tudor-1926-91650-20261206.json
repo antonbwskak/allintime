@@ -1,0 +1,24 @@
+{
+  "brand": "Tudor",
+  "model": "1926",
+  "reference": "91650",
+  "year": "2021",
+  "price_dkk": 12999,
+  "condition": "85 %",
+  "set": "Boks, yderboks, manualer, garantikort og ekstra led.",
+  "description": "Tudor 1926 fra 2021 med sølvfarvet, mønstret skive og guldfarvede visere og timemarkeringer. Uret har en 41 mm stålkasse, glat stållynette og en syvleddet stållænke. Datoen vises ved klokken tre, og uret har automatisk optræk. De guldfarvede detaljer giver et varmt modspil til stålet.",
+  "order": 104,
+  "status": "available",
+  "featured": false,
+  "focus_x": 50,
+  "focus_y": 50,
+  "price_mode": "price",
+  "date_added": "2026-12-06T16:18:31.839Z",
+  "images": [
+    "/media/uploads/tudor-1926-91650-20261206-1.jpeg",
+    "/media/uploads/tudor-1926-91650-20261206-2.jpeg",
+    "/media/uploads/tudor-1926-91650-20261206-3.jpeg",
+    "/media/uploads/tudor-1926-91650-20261206-4.jpeg",
+    "/media/uploads/tudor-1926-91650-20261206-5.jpeg"
+  ]
+}
