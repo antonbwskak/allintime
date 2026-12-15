@@ -1,0 +1,24 @@
+{
+  "brand": "Grand Seiko",
+  "model": "SBGV207",
+  "reference": "SBGV207",
+  "year": "2020",
+  "price_dkk": 15995,
+  "condition": "90 %",
+  "set": "Yderboks, inderboks, certifikat, manual, ekstra led og hangtag.",
+  "description": "Grand Seiko SBGV207 fra 2020 med sort skive, sølvfarvede visere og datovindue ved klokken tre. Stålkassen har både polerede og børstede flader, og uret er monteret på den originale stållænke.",
+  "order": -1,
+  "status": "available",
+  "featured": false,
+  "focus_x": 50,
+  "focus_y": 50,
+  "price_mode": "price",
+  "date_added": "2026-12-15T14:18:02.000Z",
+  "images": [
+    "/media/uploads/grand-seiko-sbgv207-20261215-1.jpeg",
+    "/media/uploads/grand-seiko-sbgv207-20261215-2.jpeg",
+    "/media/uploads/grand-seiko-sbgv207-20261215-3.jpeg",
+    "/media/uploads/grand-seiko-sbgv207-20261215-4.jpeg",
+    "/media/uploads/grand-seiko-sbgv207-20261215-5.jpeg"
+  ]
+}
