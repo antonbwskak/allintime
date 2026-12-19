@@ -1,0 +1,18 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
+const {newestFirst} = require('../assets/watch-order.js');
+const data = JSON.parse(fs.readFileSync(path.join(__dirname,'../content/watches.json'),'utf8')).watches;
+const avail=newestFirst(data.filter(w=>w.status!=='sold'));
+assert.equal(avail[0].slug,'omega-seamaster-no-time-to-die');
+for(const slug of ['tudor-style','omega-speedmaster-moonwatch-sapphire','omega-speedmaster-moonwatch'])assert.equal(data.find(w=>w.slug===slug).status,'sold',slug);
+assert.equal(data.find(w=>w.slug==='omega-speedmaster-moonwatch-hesalite').status,'available');
+assert.equal(data.find(w=>w.slug==='tudor-black-bay-58-gmt-3').price_dkk,32990);
+const tudor=data.find(w=>w.reference==='79280');
+assert.equal(tudor.images.length,6);assert(tudor.images[4].endsWith('20261219-6.jpg'));assert(tudor.images[5].endsWith('20261206-5.jpeg'));
+const unknown=[{id:'b'},{id:'a'},{id:'c'}];assert.deepEqual(newestFirst(unknown),unknown);
+const ties=[{id:'b',date_added:'2026-12-01'},{id:'a',date_added:'2026-12-01'}];assert.deepEqual(newestFirst(ties),ties);
+const future={slug:'future-watch',date_added:'2027-01-01T12:00:00Z',order:999};assert.equal(newestFirst([...avail,future])[0].slug,'future-watch');
+const lager=fs.readFileSync(path.join(__dirname,'../lager/index.html'),'utf8');
+const urls=[...lager.matchAll(/<a class="card"[^>]*href="\.\.\/watch\/([^/]+)\//g)].map(m=>m[1]);
+assert.deepEqual(urls,avail.map(w=>w.slug));
+console.log(JSON.stringify({pass:true,availableCount:avail.length,firstFive:avail.slice(0,5).map(w=>w.slug),tests:['newest-first','stable unknown dates','stable date ties','future arrival before manual order','three sold watches','Hesalite preserved','32990 price','Tudor fifth photo','homepage shared sort matches static lager']},null,2));
