@@ -5,6 +5,7 @@
 // 4. Writes sitemap.xml and robots.txt
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = __dirname;
+const { newestFirst } = require('./assets/watch-order.js');
 const PREVIEW = !!process.env.PREVIEW; // preview hosts without clean URLs: link to .../index.html
 const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +50,8 @@ const watches = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => {
   });
 // ---- when each watch was first added (drives "newest first" ordering)
 // git history is the source of truth: the date the file was first committed.
-// Untracked/new files fall back to their file mtime.
+// Never use filesystem mtime: checkout/sync dates are not arrival dates.
+// Truly new untracked records use this build time; unknown legacy records keep order.
 const addedAt = {};
 try {
   const out = execFileSync('git', ['log', '--diff-filter=A', '--name-only', '--format=%cI', '--', 'content/watches'], {
@@ -60,15 +62,21 @@ try {
     const t = line.trim();
     if (!t) continue;
     if (/^\d{4}-\d{2}-\d{2}T/.test(t)) { stamp = t; continue; }
-    if (stamp && t.endsWith('.json') && !addedAt[t]) addedAt[t] = stamp;
+    if (stamp && t.endsWith('.json') && !addedAt[path.basename(t)]) addedAt[path.basename(t)] = stamp;
   }
-} catch (e) { /* not a git repo (e.g. CI preview) - fall back to mtime */ }
+} catch (e) { /* no history available: undated records keep their stable order */ }
 
 for (const w of watches) {
-  const stamp = w.date_added
-    || addedAt[w.file]
-    || fs.statSync(path.join(dir, w.file)).mtime.toISOString();
-  w.added = new Date(stamp).getTime() || 0;
+  let stamp = w.date_added || addedAt[w.file] || '';
+  if (!stamp) {
+    try {
+      const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', `content/watches/${w.file}`], {
+        cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
+      }).trim();
+      if (untracked) stamp = new Date(V).toISOString();
+    } catch (e) { /* no history available: preserve legacy order, never invent a date */ }
+  }
+  w.added = Date.parse(stamp) || 0;
 }
 
 for (const w of watches) {
@@ -120,7 +128,7 @@ function page(w, i) {
   const abs = p => site ? site + '/' + rel(p) : rel(p);
   const canonical = site ? `${site}/watch/${w.slug}/` : '';
   const desc = (w.description || `${name}${w.reference ? ', reference ' + w.reference : ''}${w.year ? ', ' + w.year : ''}. ${sold ? 'Solgt' : priceText(w)} hos All in Time, brugte luksusure i Danmark.`).slice(0, 300);
-  const specs = [['Mærke', w.brand], ['Model', w.model], ['Reference', w.reference], ['År', w.year], ['Boks & papirer', w.set], ['Stand', w.condition], ['Status', statusText(w)]].filter(r => r[1]);
+  const specs = [['Mærke', w.brand], ['Model', w.model], ['Reference', w.reference], ['År', w.year], ['Boks & papirer', w.set], ['Diameter', w.diameter], ['Stand', w.condition], ['Status', statusText(w)]].filter(r => r[1]);
   const sameBrand = watches.filter(x => x !== w && x.brand === w.brand);
   const others = watches.filter(x => x !== w && x.brand !== w.brand);
   const more = [...watches.filter(x => x !== w && x.status !== 'sold'), ...sameBrand.filter(x => x.status !== 'sold'), ...others.filter(x => x.status !== 'sold')].filter((x, k, a) => a.indexOf(x) === k).slice(0, 4);
@@ -291,7 +299,7 @@ ${footer}
 
 // ---- lager page (/lager/)
 {
-  const availList = watches.filter(w => w.status !== 'sold').sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  const availList = newestFirst(watches.filter(w => w.status !== 'sold'));
   const brands = [...new Set(availList.map(w => w.brand))];
   const html = `<!doctype html>
 <html lang="da">
@@ -341,7 +349,7 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nDisallow: /admin
 
 // ---- cache-bust home page assets
 const idx = path.join(ROOT, 'index.html');
-fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace(/(styles\.css|app\.js|content\/data\.js|assets\/common\.js)(\?v=\d+)?"/g, `$1?v=${V}"`));
+fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace(/(styles\.css|app\.js|content\/data\.js|assets\/common\.js|assets\/watch-order\.js)(\?v=\d+)?"/g, `$1?v=${V}"`));
 const svc = path.join(ROOT, 'service', 'index.html');
 if (fs.existsSync(svc)) fs.writeFileSync(svc, fs.readFileSync(svc, 'utf8').replace(/(styles\.css|assets\/common\.js)(\?v=\d+)?"/g, `$1?v=${V}"`));
 
