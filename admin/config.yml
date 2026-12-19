@@ -24,12 +24,13 @@ collections:
     slug: "{{fields.brand}}-{{fields.model}}"
     identifier_field: model
     summary: "{{brand}} {{model}} · {{status}}"
-    sortable_fields: [order, brand, status]
+    sortable_fields: [date_added, order, brand, status]
     fields:
       - { name: brand, label: Mærke, widget: select, options: [Rolex, Tudor, Omega, Panerai, Cartier, "Patek Philippe", "Audemars Piguet", "Grand Seiko", Breitling, IWC, "Jaeger-LeCoultre", Longines, Other] }
       - { name: model, label: Model, widget: string, hint: "f.eks. Speedmaster Moonwatch" }
       - { name: reference, label: Reference, widget: string, required: false, hint: "f.eks. 311.30.42.30.01.005" }
       - { name: year, label: År, widget: string, required: false }
+      - { name: date_added, label: "Tilføjet dato", widget: datetime, required: false, hint: "Behold datoen ved redigering. Nyeste ure vises først på både forside og lager." }
       - name: status
         label: Status
         widget: select
@@ -56,7 +57,7 @@ collections:
         field: { name: image, label: Foto, widget: image }
         hint: Det første foto er hovedbilledet.
       - { name: featured, label: "Fremhæves på forsiden", widget: boolean, default: false }
-      - { name: order, label: "Sorteringsrækkefølge", widget: number, value_type: int, default: 100, hint: "Lavere tal vises først" }
+      - { name: order, label: "Sorteringsrækkefølge", widget: number, value_type: int, default: 100, hint: "Bruges som stabil rækkefølge for ure uden kendt tilføjelsesdato" }
       - { name: focus_x, label: "Fotofokus venstre-højre (0-100)", widget: number, value_type: int, default: 50, required: false }
       - { name: focus_y, label: "Fotofokus top-bund (0-100)", widget: number, value_type: int, default: 50, required: false }
 
