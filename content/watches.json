@@ -1353,7 +1353,7 @@
         "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-3.jpeg",
         "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-4.jpeg",
         "/media/uploads/tudor-prince-date-chrono-time-79280-20261206-5.jpeg",
-      "/media/uploads/tudor-prince-date-chrono-time-79280-20261219-6.jpg"
+        "/media/uploads/tudor-prince-date-chrono-time-79280-20261219-6.jpg"
       ],
       "file": "tudor-prince-date-chrono-time-79280-20261206.json",
       "added": 1796575338835,
@@ -2094,7 +2094,37 @@
       "added": 1797420300000,
       "slug": "omega-seamaster-diver-300m-blue-2",
       "url": "watch/omega-seamaster-diver-300m-blue-2/"
+    },
+    {
+      "brand": "Omega",
+      "model": "Seamaster No Time to Die",
+      "reference": "210.92.42.20.01.001",
+      "year": "2024",
+      "price_dkk": 49995,
+      "condition": "90 %",
+      "diameter": "42 mm",
+      "set": "Yderboks, taske, garantikort, hangtag, manual og diverse papirer.",
+      "description": "Omega Seamaster “No Time to Die” fra 2024 i titanium med brun skive og matchende lynette. Uret sidder på en stribet NATO-rem og har den karakteristiske 007-bagkasse.",
+      "status": "available",
+      "featured": false,
+      "order": 0,
+      "focus_x": 50,
+      "focus_y": 50,
+      "price_mode": "price",
+      "date_added": "2026-12-19T12:49:00.000Z",
+      "images": [
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-1.jpg",
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-2.jpg",
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-3.jpg",
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-4.jpg",
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-5.jpg",
+        "/media/uploads/omega-seamaster-no-time-to-die-20261219-6.jpg"
+      ],
+      "file": "omega-seamaster-no-time-to-die-20261219.json",
+      "added": 1797684540000,
+      "slug": "omega-seamaster-no-time-to-die",
+      "url": "watch/omega-seamaster-no-time-to-die/"
     }
   ],
-  "built": "2026-12-16T11:26:28.954Z"
+  "built": "2026-12-19T12:50:10.284Z"
 }
