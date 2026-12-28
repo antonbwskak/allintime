@@ -1,0 +1,26 @@
+{
+  "brand": "Tudor",
+  "model": "Black Bay 58",
+  "reference": "M7939A1A0NU-0001",
+  "year": "2026",
+  "price_dkk": 30900,
+  "condition": "100 % – fabriksnyt",
+  "set": "Komplet sæt med boks, yderboks, hæfter og garantikort.",
+  "description": "Fabriksny Tudor Black Bay 58 med sort skive og lynette samt guldfarvede visere og timemarkører. Uret måler 39 mm og er monteret på den femleddede stållænke med T-fit-lås.",
+  "diameter": "39 mm",
+  "date": "12/2026",
+  "order": -2,
+  "status": "available",
+  "featured": false,
+  "focus_x": 50,
+  "focus_y": 50,
+  "price_mode": "price",
+  "date_added": "2026-12-28T12:33:24.000Z",
+  "images": [
+    "/media/uploads/tudor-black-bay-58-20261228-1.jpeg",
+    "/media/uploads/tudor-black-bay-58-20261228-2.jpeg",
+    "/media/uploads/tudor-black-bay-58-20261228-3.jpeg",
+    "/media/uploads/tudor-black-bay-58-20261228-4.jpeg",
+    "/media/uploads/tudor-black-bay-58-20261228-5.jpeg"
+  ]
+}
