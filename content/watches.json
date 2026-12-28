@@ -897,6 +897,36 @@
       "url": "watch/omega-speedmaster-moonwatch-hesalite/"
     },
     {
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "reference": "M7939A1A0NU-0001",
+      "year": "2026",
+      "price_dkk": 30900,
+      "condition": "100 % – fabriksnyt",
+      "set": "Komplet sæt med boks, yderboks, hæfter og garantikort.",
+      "description": "Fabriksny Tudor Black Bay 58 med sort skive og lynette samt guldfarvede visere og timemarkører. Uret måler 39 mm og er monteret på den femleddede stållænke med T-fit-lås.",
+      "diameter": "39 mm",
+      "date": "12/2026",
+      "order": -2,
+      "status": "available",
+      "featured": false,
+      "focus_x": 50,
+      "focus_y": 50,
+      "price_mode": "price",
+      "date_added": "2026-12-28T12:33:24.000Z",
+      "images": [
+        "/media/uploads/tudor-black-bay-58-20261228-1.jpeg",
+        "/media/uploads/tudor-black-bay-58-20261228-2.jpeg",
+        "/media/uploads/tudor-black-bay-58-20261228-3.jpeg",
+        "/media/uploads/tudor-black-bay-58-20261228-4.jpeg",
+        "/media/uploads/tudor-black-bay-58-20261228-5.jpeg"
+      ],
+      "file": "tudor-black-bay-58-20261228.json",
+      "added": 1798461204000,
+      "slug": "tudor-black-bay-58",
+      "url": "watch/tudor-black-bay-58/"
+    },
+    {
       "brand": "Grand Seiko",
       "model": "SBGV207",
       "reference": "SBGV207",
@@ -950,6 +980,36 @@
       "added": 1795093612247,
       "slug": "rolex-explorer-ii",
       "url": "watch/rolex-explorer-ii/"
+    },
+    {
+      "brand": "Tudor",
+      "model": "Black Bay Monochrome",
+      "reference": "M7941A1A0NU-0003",
+      "year": "2026",
+      "price_dkk": 28995,
+      "condition": "100 % – fabriksnyt",
+      "set": "Komplet sæt med boks, yderboks, hæfter og garantikort.",
+      "description": "Fabriksny Tudor Black Bay Monochrome med sort skive og lynette samt sølvfarvede visere og timemarkører. Uret måler 41 mm og er monteret på den femleddede stållænke med T-fit-lås.",
+      "diameter": "41 mm",
+      "date": "12/2026",
+      "order": -1,
+      "status": "available",
+      "featured": false,
+      "focus_x": 50,
+      "focus_y": 50,
+      "price_mode": "price",
+      "date_added": "2026-12-28T12:33:23.000Z",
+      "images": [
+        "/media/uploads/tudor-black-bay-monochrome-20261228-1.jpeg",
+        "/media/uploads/tudor-black-bay-monochrome-20261228-2.jpeg",
+        "/media/uploads/tudor-black-bay-monochrome-20261228-3.jpeg",
+        "/media/uploads/tudor-black-bay-monochrome-20261228-4.jpeg",
+        "/media/uploads/tudor-black-bay-monochrome-20261228-5.jpeg"
+      ],
+      "file": "tudor-black-bay-monochrome-20261228.json",
+      "added": 1798461203000,
+      "slug": "tudor-black-bay-monochrome",
+      "url": "watch/tudor-black-bay-monochrome/"
     },
     {
       "set": "",
@@ -2060,5 +2120,5 @@
       "url": "watch/omega-seamaster-diver-300m-blue-2/"
     }
   ],
-  "built": "2026-12-19T13:58:46.954Z"
+  "built": "2026-12-28T12:34:19.531Z"
 }
